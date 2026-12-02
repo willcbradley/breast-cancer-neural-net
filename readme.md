@@ -1,5 +1,3 @@
-work in progress.
+_(work in progress)_
 
-Neural net, built from scratch to classify benign vs malignant breast lesions from the Wisconsin Diagnostic Breast Cancer Dataset
-
-_(not sota and not a clinical tool!)_
+Neural net, built from scratch to classify benign vs malignant breast lesions from the Wisconsin Diagnostic Dataset.
