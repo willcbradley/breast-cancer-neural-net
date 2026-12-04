@@ -1,7 +1,7 @@
 import numpy as np
 
-def relu(z):
-    return max(0, z)
+def relu(Z):
+    return max(0, Z)
 
-def relu_derivative(z):
-    return z > 0
+def relu_derivative(Z):
+    return Z > 0
