@@ -1,4 +1,13 @@
 import numpy as np
 
-def add_layer(layers, n_in, n_out):
-    return {"W": np.random.normal(0, 1, (n_in, n_out)), "b": np.zeros(1, n_out)}
+def init_layers(layer_sizes):
+    """
+    explain function, inputs/outputs
+    """
+
+    layers = []
+
+    for i in range(len(layer_sizes) - 1):
+        layers.append({"W": np.random.normal(0, 1, (layer_sizes[i], layer_sizes[i+1])), "b": np.zeros((1, layer_sizes[i+1]))})
+
+    return layers
