@@ -8,9 +8,8 @@ def main():
     X, y = load_data()
 
     layer_sizes = [30, 16, 8, 2]
-    epochs = 1000
-    learning_rate = 1e-7
-    reg = 0.5
+    epochs = 100000
+    learning_rate = 5e-3
 
     model = NeuralNet(layer_sizes) 
 

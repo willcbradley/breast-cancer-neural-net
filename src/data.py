@@ -6,6 +6,12 @@ df = pd.read_csv("../data/wdbc.data", header=None)
 # input matrix (569, 30)
 X = df.iloc[:, 2:].to_numpy()
 
+# standardise values to prevent different features scales from warping the model
+X_mean = np.mean(X, axis=0)
+X_std = np.std(X, axis=0)
+
+X = (X - X_mean) / X_std
+
 # label matrix (569,)
 y = df.iloc[:, 1].to_numpy()
 
@@ -25,5 +31,3 @@ def test():
     print(f"type(y): ", type(y))
     print(f"X.shape: ", X.shape)
     print(f"y.shape: ", y.shape)
-
-test()

@@ -23,20 +23,18 @@ class NeuralNet:
             cache.append({"A_prev": A, "Z":  Z, "A":  A_next})
             A = A_next
 
-        loss, loss_dW = softmax_loss(X, y, reg, cache, self.layers)
+        loss, data_loss, reg_loss, loss_dZ = softmax_loss(X, y, reg, cache, self.layers)
 
-        return cache, loss, loss_dW
+        return cache, data_loss, reg_loss, loss, loss_dZ
 
 
-    def backward(self, loss_dW, cache):
+    def backward(self, loss_dZ, cache):
 
         grads = []
-        incoming = loss_dW
+        incoming = loss_dZ
 
         for i in reversed(range(len(self.layers))):
-            dZ = incoming * (incoming > 0)
-            print(f"cache[i]['A_prev'].T.shape: ", cache[i]["A_prev"].T.shape)
-            print(f"dZ.shape: ", dZ.shape)
+            dZ = incoming * (cache[i]["Z"] > 0)
             dW = cache[i]["A_prev"].T @ dZ
             db = np.sum(dZ, axis=0, keepdims=True)
             dX = dZ @ self.layers[i]["W"].T

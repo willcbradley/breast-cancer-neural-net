@@ -6,10 +6,12 @@ def train(model, X, y, epochs, learning_rate):
 
     for epoch in range(epochs):
 
-        cache, loss, loss_dW = model.forward(X, y, 0.5) # reg = 0.5 (arbitrarily; ?hyperparam sweep in future implementation)
+        cache, data_loss, reg_loss, loss, loss_dZ = model.forward(X, y, 0.0003) # arbitrary reg constant; ?hyperparam sweep in future implementation
 
-        grads = model.backward(loss_dW, cache)
+        grads = model.backward(loss_dZ, cache)
 
         update_params(model.layers, grads, learning_rate)
 
-        print(f"loss: {loss}")
+        # print(f"loss: {loss}")
+        print(f"data_loss: ", data_loss)
+        print(f"reg_loss: ", reg_loss)
