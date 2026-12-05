@@ -1,25 +1,15 @@
 import numpy as np
-from activations import *
-from loss import *
+from optimiser import update_params
+from model import NeuralNet
 
-def forward_pass(X, y, layers, reg)
+def train(model, X, y, epochs, learning_rate):
 
-    """
-    outline function + inputs/outputs
-    """
-    
-    A = X
-    cache = []
+    for epoch in range(epochs):
 
-    for layer in layers:
-        Z = A @ layer["W"] + layer["b"]
-        A_next = relu(Z)
-        cache.append({"A_prev": A, "Z":  Z, "A":  A_next})
-        A = A_next
+        cache, loss, loss_dW = model.forward(X, y, 0.5) # reg = 0.5 (arbitrarily; ?hyperparam sweep in future implementation)
 
-    loss, loss_dw = softmax_loss(X, y, reg, cache, layers)
+        grads = model.backward(loss_dW)
 
-    return cache, loss, loss_dw
+        update_params(model.layers, grads, learning_rate)
 
-def backward_pass():
-    # todo: implement backprop
+        print(f"loss: {loss}")

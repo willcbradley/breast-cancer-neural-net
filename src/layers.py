@@ -8,6 +8,7 @@ def init_layers(layer_sizes):
     layers = []
 
     for i in range(len(layer_sizes) - 1):
+
         layers.append({"W": np.random.normal(0, 1, (layer_sizes[i], layer_sizes[i+1])), "b": np.zeros((1, layer_sizes[i+1]))})
 
     return layers
