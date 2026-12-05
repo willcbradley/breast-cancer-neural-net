@@ -8,7 +8,7 @@ def train(model, X, y, epochs, learning_rate):
 
         cache, loss, loss_dW = model.forward(X, y, 0.5) # reg = 0.5 (arbitrarily; ?hyperparam sweep in future implementation)
 
-        grads = model.backward(loss_dW)
+        grads = model.backward(loss_dW, cache)
 
         update_params(model.layers, grads, learning_rate)
 

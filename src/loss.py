@@ -21,10 +21,6 @@ def softmax_loss(X, y, reg, cache, layers):
     loss = reg_loss + data_loss
 
     p[indices] -= 1 # for derivative calculation: dW = X(P - y_onehot)
-    loss_dW = X.T @ p + 2 * reg * layers[-1]["W"]
+    loss_dW = cache[-2]["A"].T @ p + 2 * reg * layers[-1]["W"] # substitute in final weights/activations, as these are the ones relevant for loss calculation
 
     return loss, loss_dW
-
-def test():
-    print(f"type(X): ", type(X))
-    print(f"type(y): ", type(y))

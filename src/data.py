@@ -25,3 +25,5 @@ def test():
     print(f"type(y): ", type(y))
     print(f"X.shape: ", X.shape)
     print(f"y.shape: ", y.shape)
+
+test()

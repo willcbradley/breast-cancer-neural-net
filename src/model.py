@@ -18,8 +18,6 @@ class NeuralNet:
         cache = []
 
         for layer in self.layers:
-            print(f"A.shape: ", A.shape)
-            print(f"layer['W'].shape: ", layer["W"].shape)
             Z = A @ layer["W"] + layer["b"]
             A_next = relu(Z)
             cache.append({"A_prev": A, "Z":  Z, "A":  A_next})
@@ -30,16 +28,18 @@ class NeuralNet:
         return cache, loss, loss_dW
 
 
-    def backward(self, loss_dW):
+    def backward(self, loss_dW, cache):
 
         grads = []
         incoming = loss_dW
 
-        for layer in reversed(self.layers):
+        for i in reversed(range(len(self.layers))):
             dZ = incoming * (incoming > 0)
-            dW = layer["X"].T @ dZ
+            print(f"cache[i]['A_prev'].T.shape: ", cache[i]["A_prev"].T.shape)
+            print(f"dZ.shape: ", dZ.shape)
+            dW = cache[i]["A_prev"].T @ dZ
             db = np.sum(dZ, axis=0, keepdims=True)
-            dX = dZ @ layer["W"].T
+            dX = dZ @ self.layers[i]["W"].T
             grads.append({"dZ": dZ, "dW": dW, "db": db, "dX": dX})
             incoming = dX
 
