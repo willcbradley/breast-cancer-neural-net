@@ -17,9 +17,9 @@ class NeuralNet:
         A = X
         cache = []
 
-        for layer in self.layers:
+        for i, layer in enumerate(self.layers):
             Z = A @ layer["W"] + layer["b"]
-            A_next = relu(Z)
+            A_next = Z if i == len(self.layers) - 1 else relu(Z) # softmax replaces relu in final layer
             cache.append({"A_prev": A, "Z":  Z, "A":  A_next})
             A = A_next
 
@@ -28,14 +28,20 @@ class NeuralNet:
         return cache, data_loss, reg_loss, loss, loss_dZ
 
 
-    def backward(self, loss_dZ, cache):
+    def backward(self, loss_dZ, cache, reg):
 
         grads = []
         incoming = loss_dZ
 
         for i in reversed(range(len(self.layers))):
-            dZ = incoming * (cache[i]["Z"] > 0)
+
+            if i != len(self.layers) - 1:
+                dZ = incoming * relu_derivative(cache[i]["Z"])
+            else:
+                dZ = incoming # no relu on final layer
+
             dW = cache[i]["A_prev"].T @ dZ
+            dW += 2 * reg * self.layers[i]["W"]
             db = np.sum(dZ, axis=0, keepdims=True)
             dX = dZ @ self.layers[i]["W"].T
             grads.append({"dZ": dZ, "dW": dW, "db": db, "dX": dX})

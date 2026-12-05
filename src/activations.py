@@ -4,4 +4,4 @@ def relu(Z):
     return np.maximum(0, Z)
 
 def relu_derivative(Z):
-    return np.all(Z > 0)
+    return (Z > 0).astype(float)

@@ -10,6 +10,7 @@ X = df.iloc[:, 2:].to_numpy()
 X_mean = np.mean(X, axis=0)
 X_std = np.std(X, axis=0)
 
+X_std[X_std == 0] = 1
 X = (X - X_mean) / X_std
 
 # label matrix (569,)
