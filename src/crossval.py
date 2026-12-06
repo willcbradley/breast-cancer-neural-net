@@ -1,0 +1,30 @@
+import numpy as np
+from data import *
+from train import *
+from model import *
+from eval import *
+
+def cross_validate(model, X_folds, y_folds, epochs, learning_rate, reg):
+
+    accuracy = [] 
+
+    for i in range(len(X_folds)):
+
+        X_train_folds, y_train_folds = X_folds[:i] + X_folds[i+1:], y_folds[:i] + y_folds[i+1:]
+        X_val, y_val = X_folds[i], y_folds[i]
+
+        # remove extra nesting in train folds so data can be passed into train() without causing issues
+        X_train = np.vstack(X_train_folds)
+        y_train = np.concatenate(y_train_folds, axis=0).reshape(-1)
+
+        train(model, X_train, y_train, epochs, learning_rate, reg, i)
+
+        cache, data_loss, reg_loss, loss, loss_dZ = model.forward(X_val, y_val, reg)
+
+        predictions = predict(cache[-1]["Z"])
+        performance = float(evaluate(predictions, y_val))
+        accuracy.append(performance)
+
+        avg_accuracy = sum(accuracy) / len(accuracy)
+
+    return accuracy, avg_accuracy
