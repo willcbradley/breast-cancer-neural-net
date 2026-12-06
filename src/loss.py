@@ -5,11 +5,11 @@ def softmax_loss(X, y, reg, cache, layers):
     add function, inputs/outputs here
     """
     num_train = X.shape[0]
-    scores = cache[-1]["Z"]
+    logits = cache[-1]["Z"]
 
-    scores = scores - np.max(scores, axis=1, keepdims=True) # prevent overflow
+    logits = logits - np.max(logits, axis=1, keepdims=True) # prevent overflow
 
-    p = np.exp(scores)
+    p = np.exp(logits)
     p /= p.sum(axis=1, keepdims=True)
 
     indices = (list(range(num_train)), y)
