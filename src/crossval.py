@@ -4,11 +4,13 @@ from train import *
 from model import *
 from eval import *
 
-def cross_validate(model, X_folds, y_folds, epochs, learning_rate, reg, batch_size):
+def cross_validate(layer_sizes, X_folds, y_folds, epochs, learning_rate, reg, batch_size):
 
     accuracy = [] 
 
     for i in range(len(X_folds)):
+
+        model = NeuralNet(layer_sizes)
 
         X_train_folds, y_train_folds = X_folds[:i] + X_folds[i+1:], y_folds[:i] + y_folds[i+1:]
         X_val, y_val = X_folds[i], y_folds[i]

@@ -5,7 +5,3 @@ def predict(logits):
 
 def evaluate(predictions, y):
     return np.mean(predictions == y)
-
-    
-
-    

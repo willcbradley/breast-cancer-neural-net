@@ -29,9 +29,7 @@ def main():
     X_train, X_test = standardise_data(X_train, X_test)
     X_folds, y_folds = make_folds(X_train, y_train, num_folds)
 
-    model = NeuralNet(layer_sizes) 
-
-    best_avg, best_config = tune(model, X_folds, y_folds, hyperparam_values, 0) # pass initial best accuracy as zero
+    best_avg, best_config = tune(layer_sizes, X_folds, y_folds, hyperparam_values, 0) # pass initial best accuracy as zero
 
     print(f"Best average accuracy: " + str(best_avg * 100) + "%")
     print(f"Best config: {best_config[0]} epochs, learning rate {best_config[1]}, reg {best_config[2]}, batch size {best_config[3]}")
