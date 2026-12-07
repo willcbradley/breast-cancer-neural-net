@@ -4,7 +4,7 @@ from train import *
 from model import *
 from eval import *
 
-def cross_validate(model, X_folds, y_folds, epochs, learning_rate, reg):
+def cross_validate(model, X_folds, y_folds, epochs, learning_rate, reg, batch_size):
 
     accuracy = [] 
 
@@ -17,7 +17,7 @@ def cross_validate(model, X_folds, y_folds, epochs, learning_rate, reg):
         X_train = np.vstack(X_train_folds)
         y_train = np.concatenate(y_train_folds, axis=0).reshape(-1)
 
-        train(model, X_train, y_train, epochs, learning_rate, reg, i)
+        train(model, X_train, y_train, epochs, learning_rate, reg, i, batch_size)
 
         cache, data_loss, reg_loss, loss, loss_dZ = model.forward(X_val, y_val, reg)
 
