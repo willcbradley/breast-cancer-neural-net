@@ -2,7 +2,7 @@ import numpy as np
 from optimiser import update_params
 from model import NeuralNet
 
-def train(model, X, y, epochs, learning_rate, reg, i, batch_size):
+def train(model, X, y, epochs, learning_rate, reg, batch_size):
 
     X_batches = [X[i:i+batch_size, :] for i in range(0, X.shape[0], batch_size)]
     y_batches = [y[i:i+batch_size] for i in range(0, y.shape[0], batch_size)] # array is one-dimensional, so no column coords provided
