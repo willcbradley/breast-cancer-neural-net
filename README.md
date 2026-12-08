@@ -1,4 +1,4 @@
-Neural net, built from scratch to classify benign vs malignant breast lesions from the Wisconsin Diagnostic Dataset. Best config during hyperparameter tuning showed 98.46% validation accuracy and 100% accuracy on 114 unseen test datapoints.
+Neural net, built from scratch to classify benign vs malignant breast lesions from the Wisconsin Diagnostic Dataset. Best config during hyperparameter tuning showed 98.46% validation accuracy and 100% test accuracy.
 
 I highly doubt this is sota, but maybe you'll find it interesting.
 
