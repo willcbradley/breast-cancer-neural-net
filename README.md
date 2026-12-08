@@ -1,4 +1,4 @@
-Neural net, built from scratch to classify benign vs malignant breast lesions from the Wisconsin Diagnostic Dataset. ~92% accurate on unseen data (pending another, improved training run as we speak).
+Neural net, built from scratch to classify benign vs malignant breast lesions from the Wisconsin Diagnostic Dataset. Best config during hyperparameter tuning showed 98.46% validation accuracy and 100% accuracy on 114 unseen test datapoints.
 
 I highly doubt this is sota, but maybe you'll find it interesting.
 
@@ -34,11 +34,18 @@ pip install -r requirements.txt
 
 ## Training
 
-1. Play around with the hyperparam tuning values (or set fixed ones) within `main.py`. If you don't want to run a sweep, you'll need to swap out the tune() function call for cross_validate() to avoid calling the wrong values.
+1. Play around with the hyperparam tuning values (or set fixed ones) within `main.py`. If you don't want to run a sweep, you'll need to swap out the tune() function call for cross_validate() and hardcode your chosen values into the function calls.
 
-2. Once you've done that (or if you want to leave defaults), run the code: `python main.py`. During training, you'll see validation fold accuracies + means for each run, followed by an overall accuracy on test data.
+2. Once you've done that (or if you want to leave defaults), run the code:
 
-(I have no previous experience making neural nets, and this is only a first attempt. Feel free to poke around in the code and make improvements!)
+```
+cd src
+python main.py
+```
+
+During training, you'll see validation fold accuracies + means for each run, followed by an overall accuracy on test data.
+
+_(I have no previous experience making neural nets, and this is only a first attempt. By all means poke around in the code and make improvements!)_
 
 ## Please Note:
 

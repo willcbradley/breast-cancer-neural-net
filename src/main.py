@@ -4,23 +4,24 @@ from model import NeuralNet
 from train import train
 from crossval import *
 from tune import tune
+from eval import *
 
 def main():
 
     # TODO: import np.random.default_rng as a seed - needs to be stored in a var and passed into functions somewhere (?)
 
     # static (at least for now)
-    layer_sizes = [30, 16, 8, 2]
+    layer_sizes = [30, 8, 2]
     test_size = 0.2
     num_folds = 10
 
 
     # hyperparams for tuning
     hyperparam_values = [
-            [10, 50, 100, 500, 1000], # epochs [0]
-            [1e-7, 5e-7, 1e-6, 5e-6, 1e-5, 5e-5, 1e-4], # learning_rate [1]
+            [50, 100, 200, 500, 1000], # epochs [0]
+            [1e-4, 5e-4, 1e-3, 5e-3, 1e-2, 5e-2], # learning_rate [1]
             [1e-4, 5e-4, 1e-3, 5e-3, 1e-2, 5e-2, 1e-1, 5e-1], # reg [2]
-            [5, 8, 10, 16, 20], # batch_size [3]
+            [5, 8, 10, 16, 20, 30], # batch_size [3]
     ]
 
     # process data
